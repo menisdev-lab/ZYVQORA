@@ -1,0 +1,15 @@
+export const PAKISTAN = [
+  { province: "Sindh", city: "Karachi", areas: ["North Karachi", "Nazimabad", "North Nazimabad", "Gulshan-e-Iqbal", "Clifton", "DHA", "Saddar", "Korangi", "Malir", "Gulistan-e-Johar", "PECHS", "Bahadurabad", "Liaquatabad", "Orangi", "Landhi"] },
+  { province: "Sindh", city: "Hyderabad", areas: ["Latifabad", "Qasimabad", "Hirabad"] },
+  { province: "Sindh", city: "Sukkur", areas: ["Military Road", "Minara Road"] },
+  { province: "Punjab", city: "Lahore", areas: ["DHA", "Gulberg", "Johar Town", "Model Town", "Bahria Town", "Iqbal Town", "Cantt", "Anarkali", "Faisal Town"] },
+  { province: "Punjab", city: "Islamabad", areas: ["F-6", "F-7", "F-8", "G-9", "G-10", "Blue Area", "Bahria Enclave", "I-8"] },
+  { province: "Punjab", city: "Rawalpindi", areas: ["Saddar", "Raja Bazaar", "Bahria Town", "Westridge"] },
+  { province: "Punjab", city: "Faisalabad", areas: ["D Ground", "Madina Town", "Jinnah Colony"] },
+  { province: "Punjab", city: "Multan", areas: ["Cantt", "Gulgasht", "Bosan Road"] },
+  { province: "Khyber Pakhtunkhwa", city: "Peshawar", areas: ["University Town", "Hayatabad", "Saddar"] },
+  { province: "Khyber Pakhtunkhwa", city: "Abbottabad", areas: ["Cantt", "Jinnahabad"] },
+  { province: "Balochistan", city: "Quetta", areas: ["Jinnah Road", "Satellite Town"] },
+  { province: "Gilgit-Baltistan", city: "Gilgit", areas: ["Jutial", "Airport Road"] },
+  { province: "Azad Kashmir", city: "Muzaffarabad", areas: ["Lower Plate", "Upper Plate"] },
+];

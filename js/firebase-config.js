@@ -4,14 +4,14 @@
  * ES Module Pattern — Firebase JS SDK v10 via CDN
  * ============================================================
  *
- * IMPORTANT: Replace the placeholder config values below with
- * your actual Firebase project credentials from:
- * https://console.firebase.google.com → Project Settings → Web App
+ * Project: zyvqora-cf33c
+ * Services: Auth, Firestore, Storage, Analytics
  *
  * ============================================================
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 import {
   getAuth,
   GoogleAuthProvider,
@@ -50,13 +50,13 @@ import {
 // Firebase Project Configuration
 // ============================================================
 const firebaseConfig = {
-  apiKey:            "AIzaSyB_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-  authDomain:        "ihub-marketplace.firebaseapp.com",
-  projectId:         "ihub-marketplace",
-  storageBucket:     "ihub-marketplace.appspot.com",
-  messagingSenderId: "123456789012",
-  appId:             "1:123456789012:web:abcdef1234567890abcdef",
-  measurementId:     "G-XXXXXXXXXX",
+  apiKey:            "AIzaSyBKXP2EEDWnzzRYQyRXbLdvb5u8FdPNTro",
+  authDomain:        "zyvqora-cf33c.firebaseapp.com",
+  projectId:         "zyvqora-cf33c",
+  storageBucket:     "zyvqora-cf33c.firebasestorage.app",
+  messagingSenderId: "95494254561",
+  appId:             "1:95494254561:web:1f7761db7850dc4a0faca0",
+  measurementId:     "G-YBQC49Y27T",
 };
 
 // ============================================================
@@ -66,6 +66,7 @@ const app       = initializeApp(firebaseConfig);
 const auth      = getAuth(app);
 const db        = getFirestore(app);
 const storage   = getStorage(app);
+const analytics = getAnalytics(app);
 const googleProvider = new GoogleAuthProvider();
 
 // ============================================================
@@ -177,7 +178,11 @@ export {
   auth,
   db,
   storage,
+  analytics,
   googleProvider,
+
+  // Analytics
+  logEvent,
 
   // Firestore operations
   collection,

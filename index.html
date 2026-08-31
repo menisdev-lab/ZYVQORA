@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <!-- ============================================================
+       iHub — Premium Apple Ecosystem Marketplace
+       Phase 1: Core Layout, CDN Imports, Semantic Structure
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="iHub — Pakistan's Premium Apple Marketplace, Repair Services & Live Cover Customizer" />
+  <meta name="theme-color" content="#8B0000" />
+  <title>iHub — Premium Apple Marketplace</title>
+
+  <!-- ========== Tailwind CSS v3.x CDN with Custom Config ========== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ihub-darkred':   '#8B0000',
+            'ihub-crimson':   '#FF0000',
+            'ihub-slate':     '#4B5563',
+            'ihub-black':     '#111827',
+            'ihub-white':     '#FFFFFF',
+          },
+          fontFamily: {
+            'ihub-en': ['Inter', 'system-ui', 'sans-serif'],
+            'ihub-ur': ['Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ========== Google Fonts ========== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ========== Leaflet.js CDN (Maps) ========== -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- ========== GSAP 3.x CDN (Animations) ========== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- ========== Three.js CDN (3D Rendering) ========== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- ========== Custom CSS ========== -->
+  <link rel="stylesheet" href="css/ihub-core.css" />
+
+  <!-- ========== Favicon (Apple-inspired) ========== -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>" />
+</head>
+
+<body class="font-ihub-en bg-white dark:bg-ihub-black text-ihub-black dark:text-ihub-white transition-colors duration-300">
+
+  <!-- ============================================================
+       NAVBAR — Fixed Top, Glassmorphism, Full i18n + Theme Support
+       ============================================================ -->
+  <nav id="ihub-navbar" class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-ihub-black/80 border-b border-gray-200 dark:border-gray-800 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <!-- Brand Logo -->
+        <a href="/" class="flex items-center gap-2 group">
+          <span class="text-3xl group-hover:scale-110 transition-transform duration-300">🍎</span>
+          <span class="text-2xl lg:text-3xl font-black tracking-tight">
+            <span class="text-ihub-darkred">i</span><span class="text-ihub-crimson">Hub</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_home">Home</a>
+          <a href="#products" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_products">Products</a>
+          <a href="#repair" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_repair">Repair</a>
+          <a href="#customizer" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_customizer">Cover Customizer</a>
+          <a href="#marketplace" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_marketplace">Marketplace</a>
+          <a href="#vendor" class="nav-link text-sm font-semibold text-ihub-slate dark:text-gray-300 hover:text-ihub-crimson dark:hover:text-ihub-crimson transition-colors" data-i18n="nav_vendor">Become a Vendor</a>
+        </div>
+
+        <!-- Right-side Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Language Toggle -->
+          <button id="lang-toggle" class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gray-100 dark:bg-gray-800 hover:bg-ihub-darkred hover:text-white transition-all duration-300" title="Switch Language">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 dark:bg-gray-800 hover:bg-ihub-crimson hover:text-white transition-all duration-300" title="Toggle Theme">
+            <span id="theme-icon-sun" class="hidden dark:inline">☀️</span>
+            <span id="theme-icon-moon" class="inline dark:hidden">🌙</span>
+          </button>
+
+          <!-- Auth Button -->
+          <button id="auth-btn" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-ihub-darkred to-ihub-crimson text-white text-sm font-bold hover:shadow-lg hover:shadow-red-500/30 hover:scale-105 transition-all duration-300" data-i18n="nav_login">
+            Login / Sign Up
+          </button>
+
+          <!-- Cart Button -->
+          <button id="cart-btn" class="relative p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-ihub-crimson hover:text-white transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+            <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center rounded-full bg-ihub-crimson text-white text-[10px] font-bold">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="lg:hidden hidden pb-4 space-y-2">
+        <a href="#home" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_home">Home</a>
+        <a href="#products" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_products">Products</a>
+        <a href="#repair" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_repair">Repair</a>
+        <a href="#customizer" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_customizer">Cover Customizer</a>
+        <a href="#marketplace" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_marketplace">Marketplace</a>
+        <a href="#vendor" class="block px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition" data-i18n="nav_vendor">Become a Vendor</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION — Three.js 3D Canvas + Brand Statement
+       ============================================================ -->
+  <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+    <!-- 3D Canvas Background -->
+    <div id="hero-3d-container" class="absolute inset-0 z-0"></div>
+
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-br from-white/90 via-white/60 to-white/30 dark:from-ihub-black/90 dark:via-ihub-black/60 dark:to-ihub-black/30"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-2xl">
+        <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ihub-darkred/10 dark:bg-ihub-crimson/20 text-ihub-darkred dark:text-ihub-crimson text-sm font-bold mb-6">
+          <span class="w-2 h-2 rounded-full bg-ihub-crimson animate-pulse"></span>
+          <span data-i18n="hero_badge">Pakistan's #1 Apple Marketplace</span>
+        </div>
+
+        <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight mb-6">
+          <span class="text-ihub-black dark:text-ihub-white" data-i18n="hero_title_1">Your Complete</span><br />
+          <span class="bg-gradient-to-r from-ihub-darkred via-ihub-crimson to-ihub-darkred bg-clip-text text-transparent" data-i18n="hero_title_2">Apple Ecosystem</span><br />
+          <span class="text-ihub-black dark:text-ihub-white" data-i18n="hero_title_3">Destination</span>
+        </h1>
+
+        <p id="hero-subtitle" class="text-lg sm:text-xl text-ihub-slate dark:text-gray-400 mb-8 max-w-lg" data-i18n="hero_subtitle">
+          Buy, sell, repair, and customize — all Apple products from iPhone 1st Gen to iPhone 17 Pro Max. Trusted by thousands across Pakistan.
+        </p>
+
+        <div id="hero-cta" class="flex flex-wrap gap-4">
+          <a href="#products" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-ihub-darkred to-ihub-crimson text-white font-bold text-lg hover:shadow-2xl hover:shadow-red-500/30 hover:scale-105 transition-all duration-300">
+            <span data-i18n="hero_cta_shop">Shop Now</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#customizer" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-ihub-darkred dark:border-ihub-crimson text-ihub-darkred dark:text-ihub-crimson font-bold text-lg hover:bg-ihub-darkred hover:text-white dark:hover:bg-ihub-crimson dark:hover:text-white transition-all duration-300">
+            <span data-i18n="hero_cta_design">Design Your Cover</span>
+            <span>🎨</span>
+          </a>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="mt-12 flex flex-wrap gap-8">
+          <div>
+            <div class="text-2xl font-black text-ihub-darkred dark:text-ihub-crimson">50K+</div>
+            <div class="text-sm text-ihub-slate dark:text-gray-500" data-i18n="hero_stat1">Products Listed</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-ihub-darkred dark:text-ihub-crimson">200+</div>
+            <div class="text-sm text-ihub-slate dark:text-gray-500" data-i18n="hero_stat2">Verified Vendors</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-ihub-darkred dark:text-ihub-crimson">100+</div>
+            <div class="text-sm text-ihub-slate dark:text-gray-500" data-i18n="hero_stat3">Cities Covered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+      <svg class="w-6 h-6 text-ihub-slate dark:text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED APPLE PRODUCT GRID
+       ============================================================ -->
+  <section id="products" class="py-20 lg:py-32 bg-gray-50 dark:bg-gray-900/50 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1 rounded-full bg-ihub-darkred/10 dark:bg-ihub-crimson/20 text-ihub-darkred dark:text-ihub-crimson text-sm font-bold mb-4" data-i18n="products_badge">Apple Product Catalog</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" data-i18n="products_title">Complete Apple Lineup</h2>
+        <p class="text-lg text-ihub-slate dark:text-gray-400 max-w-2xl mx-auto" data-i18n="products_subtitle">From the original iPhone to the latest iPhone 17 Pro Max — every Apple device, every generation, one marketplace.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="category-tab active px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-ihub-darkred text-white" data-category="all" data-i18n="cat_all">All</button>
+        <button class="category-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-gray-200 dark:bg-gray-700 text-ihub-slate dark:text-gray-300 hover:bg-ihub-darkred hover:text-white" data-category="iphones" data-i18n="cat_iphones">iPhones</button>
+        <button class="category-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-gray-200 dark:bg-gray-700 text-ihub-slate dark:text-gray-300 hover:bg-ihub-darkred hover:text-white" data-category="macs" data-i18n="cat_macs">Macs</button>
+        <button class="category-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-gray-200 dark:bg-gray-700 text-ihub-slate dark:text-gray-300 hover:bg-ihub-darkred hover:text-white" data-category="ipads" data-i18n="cat_ipads">iPads</button>
+        <button class="category-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-gray-200 dark:bg-gray-700 text-ihub-slate dark:text-gray-300 hover:bg-ihub-darkred hover:text-white" data-category="watches" data-i18n="cat_watches">Watches</button>
+        <button class="category-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-gray-200 dark:bg-gray-700 text-ihub-slate dark:text-gray-300 hover:bg-ihub-darkred hover:text-white" data-category="displays" data-i18n="cat_displays">Displays</button>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8 max-w-3xl mx-auto">
+        <div class="flex-1 relative">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="product-search" type="text" class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson focus:border-transparent outline-none transition" data-i18n-placeholder="search_placeholder" placeholder="Search iPhone 17 Pro Max, MacBook Air..." />
+        </div>
+        <select id="sort-select" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+          <option value="name" data-i18n="sort_name">Sort: Name</option>
+          <option value="price-asc" data-i18n="sort_price_asc">Price: Low → High</option>
+          <option value="price-desc" data-i18n="sort_price_desc">Price: High → Low</option>
+          <option value="newest" data-i18n="sort_newest">Newest First</option>
+        </select>
+      </div>
+
+      <!-- Product Grid (Dynamically populated by JS) -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Products injected dynamically -->
+      </div>
+
+      <!-- Load More -->
+      <div class="text-center mt-12">
+        <button id="load-more-btn" class="px-8 py-3 rounded-full border-2 border-ihub-darkred text-ihub-darkred dark:text-ihub-crimson dark:border-ihub-crimson font-bold hover:bg-ihub-darkred hover:text-white dark:hover:bg-ihub-crimson dark:hover:text-white transition-all duration-300" data-i18n="load_more">Load More Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       REPAIR SERVICES SECTION
+       ============================================================ -->
+  <section id="repair" class="py-20 lg:py-32 bg-white dark:bg-ihub-black transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1 rounded-full bg-ihub-darkred/10 dark:bg-ihub-crimson/20 text-ihub-darkred dark:text-ihub-crimson text-sm font-bold mb-4" data-i18n="repair_badge">Expert Repair Services</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" data-i18n="repair_title">We Fix Everything Apple</h2>
+        <p class="text-lg text-ihub-slate dark:text-gray-400 max-w-2xl mx-auto" data-i18n="repair_subtitle">Certified technicians, genuine parts, and doorstep service across Pakistan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Repair Card 1 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">📱</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card1_title">Screen Replacement</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card1_desc">Genuine OLED & Retina display replacement for all iPhone and iPad models.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card1_price">From PKR 5,000</span>
+        </div>
+        <!-- Repair Card 2 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">🔋</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card2_title">Battery Replacement</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card2_desc">Restore your Apple device battery health to 100% with original cells.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card2_price">From PKR 3,500</span>
+        </div>
+        <!-- Repair Card 3 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">💻</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card3_title">MacBook Logic Board</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card3_desc">Micro-soldering & chip-level repair for MacBook Pro, Air, and iMac boards.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card3_price">From PKR 15,000</span>
+        </div>
+        <!-- Repair Card 4 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">⌚</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card4_title">Apple Watch Service</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card4_desc">Screen, sensor, crown, and battery repair for all Apple Watch series.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card4_price">From PKR 4,000</span>
+        </div>
+        <!-- Repair Card 5 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">💧</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card5_title">Water Damage Recovery</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card5_desc">Ultrasonic cleaning and component-level water damage restoration.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card5_price">From PKR 8,000</span>
+        </div>
+        <!-- Repair Card 6 -->
+        <div class="group p-8 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-ihub-crimson hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ihub-darkred/10 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">🔧</div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="repair_card6_title">Software & Data</h3>
+          <p class="text-ihub-slate dark:text-gray-400 mb-4" data-i18n="repair_card6_desc">iOS/macOS reinstallation, data recovery, and iCloud troubleshooting.</p>
+          <span class="text-ihub-crimson font-bold" data-i18n="repair_card6_price">From PKR 2,000</span>
+        </div>
+      </div>
+
+      <!-- Repair Request CTA -->
+      <div class="text-center mt-12">
+        <button id="repair-request-btn" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-ihub-darkred to-ihub-crimson text-white font-bold text-lg hover:shadow-2xl hover:shadow-red-500/30 hover:scale-105 transition-all duration-300" data-i18n="repair_cta">
+          Request a Repair →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIVE COVER CUSTOMIZER SECTION
+       ============================================================ -->
+  <section id="customizer" class="py-20 lg:py-32 bg-gray-50 dark:bg-gray-900/50 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1 rounded-full bg-ihub-darkred/10 dark:bg-ihub-crimson/20 text-ihub-darkred dark:text-ihub-crimson text-sm font-bold mb-4" data-i18n="customizer_badge">Live Cover Designer</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" data-i18n="customizer_title">Design Your Dream Cover</h2>
+        <p class="text-lg text-ihub-slate dark:text-gray-400 max-w-2xl mx-auto" data-i18n="customizer_subtitle">Real-time HTML5 Canvas editor — choose your device, upload artwork, add text, and order your custom cover.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <!-- Canvas Preview -->
+        <div class="order-2 lg:order-1">
+          <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6">
+            <canvas id="cover-canvas" width="400" height="650" class="w-full max-w-md mx-auto rounded-2xl border-4 border-gray-200 dark:border-gray-600 cursor-crosshair"></canvas>
+            <p class="text-center text-sm text-ihub-slate dark:text-gray-400 mt-4" data-i18n="canvas_hint">✏️ Click and drag to position text on your cover</p>
+          </div>
+        </div>
+
+        <!-- Customization Controls -->
+        <div class="order-1 lg:order-2 space-y-6">
+          <!-- Device Selection -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+            <h4 class="font-bold text-lg mb-4" data-i18n="customizer_device">Select Your Device</h4>
+            <select id="device-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+              <optgroup label="iPhones">
+                <option value="iphone17promax">iPhone 17 Pro Max</option>
+                <option value="iphone17pro">iPhone 17 Pro</option>
+                <option value="iphone17">iPhone 17</option>
+                <option value="iphone17e">iPhone 17e</option>
+                <option value="iphoneair">iPhone Air</option>
+                <option value="iphone16promax">iPhone 16 Pro Max</option>
+                <option value="iphone16pro">iPhone 16 Pro</option>
+                <option value="iphone16plus">iPhone 16 Plus</option>
+                <option value="iphone16">iPhone 16</option>
+                <option value="iphone16e">iPhone 16e</option>
+                <option value="iphone15promax">iPhone 15 Pro Max</option>
+                <option value="iphone15pro">iPhone 15 Pro</option>
+                <option value="iphone15plus">iPhone 15 Plus</option>
+                <option value="iphone15">iPhone 15</option>
+                <option value="iphone14promax">iPhone 14 Pro Max</option>
+                <option value="iphone14pro">iPhone 14 Pro</option>
+                <option value="iphone14plus">iPhone 14 Plus</option>
+                <option value="iphone14">iPhone 14</option>
+                <option value="iphone13promax">iPhone 13 Pro Max</option>
+                <option value="iphone13pro">iPhone 13 Pro</option>
+                <option value="iphone13">iPhone 13</option>
+                <option value="iphone13mini">iPhone 13 mini</option>
+                <option value="iphonese3">iPhone SE (3rd Gen)</option>
+                <option value="iphone12promax">iPhone 12 Pro Max</option>
+                <option value="iphone12">iPhone 12</option>
+                <option value="iphone11promax">iPhone 11 Pro Max</option>
+                <option value="iphone11">iPhone 11</option>
+                <option value="iphonex">iPhone X</option>
+              </optgroup>
+              <optgroup label="iPads">
+                <option value="ipadpro12">iPad Pro 12.9"</option>
+                <option value="ipadpro11">iPad Pro 11"</option>
+                <option value="ipadair">iPad Air</option>
+                <option value="ipadmini">iPad mini</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Background Options -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+            <h4 class="font-bold text-lg mb-4" data-i18n="customizer_bg">Background</h4>
+            <div class="flex flex-wrap gap-3 mb-4">
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-pink-500 border-2 border-transparent hover:border-ihub-crimson transition" data-bg="gradient1"></button>
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 border-2 border-transparent hover:border-ihub-crimson transition" data-bg="gradient2"></button>
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-cyan-500 border-2 border-transparent hover:border-ihub-crimson transition" data-bg="gradient3"></button>
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 border-2 border-transparent hover:border-ihub-crimson transition" data-bg="gradient4"></button>
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-ihub-black border-2 border-transparent hover:border-ihub-crimson transition" data-bg="solid-black"></button>
+              <button class="bg-preset-btn w-12 h-12 rounded-xl bg-ihub-white border-2 border-gray-300 hover:border-ihub-crimson transition" data-bg="solid-white"></button>
+            </div>
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 cursor-pointer hover:border-ihub-crimson transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span class="text-sm font-semibold" data-i18n="customizer_upload">Upload Image</span>
+              <input id="bg-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Text Overlay Controls -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+            <h4 class="font-bold text-lg mb-4" data-i18n="customizer_text">Text Overlay</h4>
+            <input id="text-input" type="text" maxlength="30" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm mb-4 focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="customizer_text_placeholder" placeholder="Type your text here..." />
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-bold text-ihub-slate dark:text-gray-400 mb-1 block" data-i18n="font_size">Font Size</label>
+                <input id="font-size-slider" type="range" min="12" max="72" value="32" class="w-full accent-ihub-crimson" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-ihub-slate dark:text-gray-400 mb-1 block" data-i18n="text_color">Text Color</label>
+                <input id="text-color-picker" type="color" value="#FFFFFF" class="w-full h-9 rounded-lg cursor-pointer" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-ihub-slate dark:text-gray-400 mb-1 block" data-i18n="font_family">Font Family</label>
+                <select id="font-family-select" class="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm">
+                  <option value="Inter">Inter</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Courier New">Courier New</option>
+                  <option value="Impact">Impact</option>
+                  <option value="Noto Nastaliq Urdu">Nastaliq Urdu</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-ihub-slate dark:text-gray-400 mb-1 block" data-i18n="text_style">Style</label>
+                <div class="flex gap-2">
+                  <button id="bold-toggle" class="flex-1 py-2 rounded-lg border border-gray-200 dark:border-gray-600 font-bold text-sm hover:bg-ihub-crimson hover:text-white hover:border-ihub-crimson transition">B</button>
+                  <button id="italic-toggle" class="flex-1 py-2 rounded-lg border border-gray-200 dark:border-gray-600 italic text-sm hover:bg-ihub-crimson hover:text-white hover:border-ihub-crimson transition">I</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add to Cart -->
+          <button id="add-cover-to-cart" class="w-full py-4 rounded-2xl bg-gradient-to-r from-ihub-darkred to-ihub-crimson text-white font-bold text-lg hover:shadow-2xl hover:shadow-red-500/30 hover:scale-[1.02] transition-all duration-300" data-i18n="customizer_add_cart">
+            🛒 Add Custom Cover to Cart — PKR 1,299
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAKISTAN LOCATION MARKETPLACE SEARCH
+       ============================================================ -->
+  <section id="marketplace" class="py-20 lg:py-32 bg-white dark:bg-ihub-black transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1 rounded-full bg-ihub-darkred/10 dark:bg-ihub-crimson/20 text-ihub-darkred dark:text-ihub-crimson text-sm font-bold mb-4" data-i18n="marketplace_badge">Neighborhood Marketplace</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" data-i18n="marketplace_title">Find Vendors Near You</h2>
+        <p class="text-lg text-ihub-slate dark:text-gray-400 max-w-2xl mx-auto" data-i18n="marketplace_subtitle">Search verified Apple sellers, repair shops, and service providers across Pakistan — by province, city, and area.</p>
+      </div>
+
+      <!-- Location Filter Dropdowns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 max-w-4xl mx-auto">
+        <select id="province-select" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+          <option value="" data-i18n="select_province">Select Province</option>
+          <option value="punjab">Punjab</option>
+          <option value="sindh">Sindh</option>
+          <option value="kpk">Khyber Pakhtunkhwa</option>
+          <option value="balochistan">Balochistan</option>
+          <option value="islamabad">Islamabad Capital Territory</option>
+          <option value="gilgit">Gilgit-Baltistan</option>
+          <option value="ajk">Azad Jammu & Kashmir</option>
+        </select>
+        <select id="city-select" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" disabled>
+          <option value="" data-i18n="select_city">Select City</option>
+        </select>
+        <select id="area-select" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" disabled>
+          <option value="" data-i18n="select_area">Select Area</option>
+        </select>
+        <select id="vendor-type-select" class="px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+          <option value="" data-i18n="vendor_type_all">All Vendor Types</option>
+          <option value="seller" data-i18n="vendor_type_seller">Product Seller</option>
+          <option value="repairer" data-i18n="vendor_type_repairer">Repair Shop</option>
+          <option value="customizer" data-i18n="vendor_type_customizer">Cover Customizer</option>
+        </select>
+      </div>
+
+      <div class="text-center mb-12">
+        <button id="search-vendors-btn" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-ihub-darkred to-ihub-crimson text-white font-bold text-lg hover:shadow-2xl hover:shadow-red-500/30 hover:scale-105 transition-all duration-300" data-i18n="search_vendors">
+          🔍 Search Vendors
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Vendor Results -->
+        <div id="vendor-results" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+          <!-- Placeholder cards -->
+          <div class="p-6 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 text-center">
+            <p class="text-ihub-slate dark:text-gray-400" data-i18n="marketplace_empty">🗺️ Select your location above to discover nearby Apple vendors and repair shops.</p>
+          </div>
+        </div>
+
+        <!-- Leaflet Map -->
+        <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-700">
+          <div id="pakistan-map" class="w-full h-[500px]"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BECOME A VENDOR SECTION
+       ============================================================ -->
+  <section id="vendor" class="py-20 lg:py-32 bg-gradient-to-br from-ihub-darkred to-ihub-black dark:from-gray-900 dark:to-ihub-black text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-white text-sm font-bold mb-4" data-i18n="vendor_badge">Join iHub</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6" data-i18n="vendor_title">Become a Verified Vendor</h2>
+      <p class="text-lg text-white/80 mb-10 max-w-2xl mx-auto" data-i18n="vendor_subtitle">Join Pakistan's largest Apple marketplace. Submit your application and start selling to thousands of Apple enthusiasts.</p>
+
+      <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8 lg:p-12 text-start">
+        <form id="vendor-application-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_fullname">Full Name</label>
+              <input type="text" name="fullName" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_fullname_ph" placeholder="Muhammad Umar" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_cnic">CNIC Number</label>
+              <input type="text" name="cnic" required pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_cnic_ph" placeholder="42101-1234567-1" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_email">Email Address</label>
+              <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_email_ph" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_phone">Phone Number</label>
+              <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_phone_ph" placeholder="+92 300 1234567" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_province">Province</label>
+              <select name="province" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+                <option value="" class="text-black" data-i18n="select_province">Select Province</option>
+                <option value="punjab" class="text-black">Punjab</option>
+                <option value="sindh" class="text-black">Sindh</option>
+                <option value="kpk" class="text-black">Khyber Pakhtunkhwa</option>
+                <option value="balochistan" class="text-black">Balochistan</option>
+                <option value="islamabad" class="text-black">Islamabad</option>
+                <option value="gilgit" class="text-black">Gilgit-Baltistan</option>
+                <option value="ajk" class="text-black">Azad Jammu & Kashmir</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_city">City</label>
+              <input type="text" name="city" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_city_ph" placeholder="Karachi" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_shop">Shop / Business Name</label>
+              <input type="text" name="shopName" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_shop_ph" placeholder="iRepair Hub Karachi" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-2" data-i18n="vendor_type">Vendor Type</label>
+              <select name="vendorType" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition">
+                <option value="" class="text-black" data-i18n="select_type">Select Type</option>
+                <option value="seller" class="text-black" data-i18n="vendor_type_seller">Product Seller</option>
+                <option value="repairer" class="text-black" data-i18n="vendor_type_repairer">Repair Shop</option>
+                <option value="customizer" class="text-black" data-i18n="vendor_type_customizer">Cover Customizer</option>
+                <option value="all" class="text-black" data-i18n="vendor_type_all_services">All Services</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" data-i18n="vendor_skills">Skills & Specializations</label>
+            <textarea name="skills" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_skills_ph" placeholder="e.g., Screen replacement, motherboard repair, genuine parts sourcing..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" data-i18n="vendor_address">Complete Shop Address</label>
+            <textarea name="address" rows="2" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:ring-2 focus:ring-ihub-crimson outline-none transition" data-i18n-placeholder="vendor_address_ph" placeholder="Shop #12, Block A, North Nazimabad, Karachi"></textarea>
+          </div>
+          <div class="flex items-start gap-3">
+            <input type="checkbox" id="vendor-agree" required class="mt-1 accent-ihub-crimson" />
+            <label for="vendor-agree" class="text-sm text-white/80" data-i18n="vendor_agree">I confirm all information is accurate and agree to iHub's vendor terms. I understand my application will be reviewed by an admin before activation.</label>
+          </div>
+          <button type="submit" class="w-full py-4 rounded-2xl bg-white text-ihub-darkred font-bold text-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300" data-i18n="vendor_submit">
+            📋 Submit Vendor Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — Branding, Links, Copyright
+       ============================================================ -->
+  <footer id="ihub-footer" class="bg-ihub-black text-gray-400 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand Column -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-3xl">🍎</span>
+            <span class="text-2xl font-black">
+              <span class="text-ihub-darkred">i</span><span class="text-ihub-crimson">Hub</span>
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed mb-4" data-i18n="footer_desc">Pakistan's premier Apple ecosystem marketplace — buy, sell, repair, and customize with confidence.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-ihub-crimson transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-ihub-crimson transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-ihub-crimson transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="footer_quicklinks">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#products" class="hover:text-ihub-crimson transition" data-i18n="nav_products">Products</a></li>
+            <li><a href="#repair" class="hover:text-ihub-crimson transition" data-i18n="nav_repair">Repair</a></li>
+            <li><a href="#customizer" class="hover:text-ihub-crimson transition" data-i18n="nav_customizer">Cover Customizer</a></li>
+            <li><a href="#marketplace" class="hover:text-ihub-crimson transition" data-i18n="nav_marketplace">Marketplace</a></li>
+            <li><a href="#vendor" class="hover:text-ihub-crimson transition" data-i18n="nav_vendor">Become a Vendor</a></li>
+          </ul>
+        </div>
+
+        <!-- Apple Products -->
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="footer_products">Apple Products</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-ihub-crimson transition" data-i18n="footer_iphones">iPhones</a></li>
+            <li><a href="#" class="hover:text-ihub-crimson transition" data-i18n="footer_macbooks">MacBooks</a></li>
+            <li><a href="#" class="hover:text-ihub-crimson transition" data-i18n="footer_ipads">iPads</a></li>
+            <li><a href="#" class="hover:text-ihub-crimson transition" data-i18n="footer_watches">Apple Watches</a></li>
+            <li><a href="#" class="hover:text-ihub-crimson transition" data-i18n="footer_displays">Displays & Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="footer_contact">Contact Us</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2">
+              <span>📍</span>
+              <span data-i18n="footer_address">Karachi, Pakistan</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span>📧</span>
+              <a href="mailto:support@ihub.pk" class="hover:text-ihub-crimson transition">support@ihub.pk</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <span>📞</span>
+              <a href="tel:+923001234567" class="hover:text-ihub-crimson transition">+92 300 1234567</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-800 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-sm text-center md:text-start">
+            <span class="text-white font-semibold">Copyright © 2026 iHub.</span>
+            <span data-i18n="footer_rights">All rights reserved.</span>
+          </p>
+          <p class="text-sm text-center md:text-end">
+            <span data-i18n="footer_made">Made & Manufactured by</span>
+            <span class="text-ihub-crimson font-semibold">Muhammad Umar</span>
+            <span data-i18n="footer_and">and</span>
+            <span class="text-ihub-crimson font-semibold">Syed Faaiz Bin Shan e Ali</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT MODULE IMPORTS (ES Modules — No Bundlers)
+       ============================================================ -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/ui-engine.js"></script>
+  <script type="module" src="js/hero-3d.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

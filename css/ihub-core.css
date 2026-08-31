@@ -1,0 +1,240 @@
+/* ============================================================
+   iHub — Core Stylesheet
+   Premium Apple Ecosystem Marketplace
+   ============================================================ */
+
+/* ========== Base Reset & Smooth Scroll ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ========== Scrollbar Styling ========== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B0000;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF0000;
+}
+
+/* ========== RTL Global Layout Support ========== */
+html[dir="rtl"] body {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+}
+
+html[dir="rtl"] .nav-link,
+html[dir="rtl"] .flex.items-center {
+  /* Allow Tailwind to handle flex-direction, just mirror spacing */
+}
+
+/* ========== Navbar Glass Effect ========== */
+#ihub-navbar {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ========== Hero Section Parallax Layer ========== */
+#hero-3d-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ========== Product Card Hover Animation ========== */
+.product-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* ========== Category Tab Active State ========== */
+.category-tab.active {
+  background: #8B0000;
+  color: white;
+  box-shadow: 0 4px 14px rgba(139, 0, 0, 0.4);
+}
+
+html.dark .category-tab.active {
+  background: #FF0000;
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.3);
+}
+
+/* ========== Cover Canvas Responsive ========== */
+#cover-canvas {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+/* ========== Leaflet Map Custom Style ========== */
+#pakistan-map {
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+  font-size: 13px;
+}
+
+/* ========== Vendor Form Focus Glow ========== */
+#vendor-application-form input:focus,
+#vendor-application-form select:focus,
+#vendor-application-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.2);
+}
+
+/* ========== Animate on Scroll Reveal ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== Loading Spinner ========== */
+.ihub-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(139, 0, 0, 0.2);
+  border-top-color: #8B0000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== Pulse Ring for Badges ========== */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #FF0000;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* ========== Selection Color ========== */
+::selection {
+  background: rgba(139, 0, 0, 0.3);
+  color: inherit;
+}
+
+/* ========== Footer Gradient Top Border ========== */
+#ihub-footer {
+  border-top: 3px solid;
+  border-image: linear-gradient(90deg, #8B0000, #FF0000, #8B0000) 1;
+}
+
+/* ========== Mobile Menu Transition ========== */
+#mobile-menu {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+#mobile-menu.open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* ========== Toast Notifications ========== */
+.ihub-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ihub-toast.show {
+  transform: translateX(0);
+}
+
+.ihub-toast.success {
+  background: #065f46;
+  color: white;
+}
+
+.ihub-toast.error {
+  background: #991b1b;
+  color: white;
+}
+
+.ihub-toast.info {
+  background: #1e40af;
+  color: white;
+}
+
+/* RTL Toast positioning */
+html[dir="rtl"] .ihub-toast {
+  right: auto;
+  left: 24px;
+  transform: translateX(-120%);
+}
+
+html[dir="rtl"] .ihub-toast.show {
+  transform: translateX(0);
+}
+
+/* ========== Print Styles for Invoice ========== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
